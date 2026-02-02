@@ -1,503 +1,415 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gobierno Corporativo - Grupo Mercantil</title>
-    <!-- Fuentes elegantes para estilo editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <!-- Iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        /* --- ESTILOS GENERALES (RESET & BASE) --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: #1e293b; /* Fondo oscuro para la página fuera de los slides */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 40px 0;
-            font-family: 'Inter', sans-serif;
-            gap: 40px; /* Espacio entre diapositivas */
-        }
-
-        /* --- CONTENEDOR DE LA DIAPOSITIVA (ASPECTO CANVA) --- */
-        .slide-container {
-            width: 1280px;
-            height: 720px;
-            background-color: #0f172a; /* Azul pizarra oscuro elegante */
-            position: relative;
-            overflow: hidden;
-            border-radius: 16px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            display: flex;
-            flex-direction: column;
-            color: #f8fafc;
-            flex-shrink: 0; /* Evita que se encojan */
-        }
-
-        /* Elementos decorativos de fondo (Círculos abstractos) */
-        .slide-container::before {
-            content: '';
-            position: absolute;
-            top: -150px;
-            right: -100px;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .slide-container::after {
-            content: '';
-            position: absolute;
-            bottom: -200px;
-            left: -150px;
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, rgba(15, 23, 42, 0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        /* Asegurar que el contenido esté sobre el fondo */
-        .slide-content-wrapper {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* --- TIPOGRAFÍA --- */
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: #fff;
-        }
-
-        p, li {
-            font-family: 'Inter', sans-serif;
-            color: #cbd5e1; /* Gris claro legible */
-            line-height: 1.6;
-            font-size: 18px;
-        }
-
-        /* Título de sección en cada lámina */
-        .slide-header {
-            padding: 40px 60px 10px 60px;
-            width: 100%;
-        }
-
-        .slide-title {
-            font-size: 42px;
-            font-weight: 700;
-            color: #38bdf8; /* Azul cyan acento */
-            border-bottom: 2px solid rgba(56, 189, 248, 0.3);
-            padding-bottom: 15px;
-            display: inline-block;
-        }
-
-        .slide-body {
-            flex-grow: 1;
-            padding: 20px 60px 60px 60px;
-            display: flex;
-            align-items: center; /* Centrado vertical */
-        }
-
-        /* --- LAYOUTS ESPECÍFICOS --- */
-
-        /* 1. Layout Portada */
-        .title-slide {
-            display: flex;
-            width: 100%;
-            height: 100%;
-        }
-
-        .title-text {
-            flex: 1;
-            padding: 80px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: linear-gradient(90deg, #0f172a 0%, rgba(15,23,42,0.95) 100%);
-            z-index: 2;
-        }
-
-        .title-text h1 {
-            font-size: 72px;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            background: linear-gradient(to right, #fff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .title-text .subtitle {
-            font-size: 20px;
-            color: #38bdf8;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-        }
-
-        .title-image {
-            flex: 1.2;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .title-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .title-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #0f172a 0%, transparent 60%);
-        }
-
-        /* 2. Layout de Tarjetas (Grid) - Lámina 1 */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            width: 100%;
-        }
-
-        .card {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 30px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-        }
-
-        .card-icon {
-            font-size: 32px;
-            color: #38bdf8;
-            margin-bottom: 20px;
-            background: rgba(56, 189, 248, 0.1);
-            width: 64px;
-            height: 64px;
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
-        }
-
-        .card h3 {
-            font-size: 22px;
-            margin-bottom: 12px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-        }
-
-        .card p {
-            font-size: 15px;
-            color: #94a3b8;
-        }
-
-        /* 3. Layout Imagen Sangrada + Texto - Lámina 2 y 4 */
-        .split-layout {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            padding: 0 !important; /* Override general padding */
-        }
-
-        .split-text {
-            flex: 1;
-            padding: 60px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .split-image {
-            flex: 1;
-            height: 100%;
-        }
-
-        .split-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .risk-list {
-            list-style: none;
-            margin-top: 20px;
-        }
-
-        .risk-list li {
-            margin-bottom: 10px;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-        }
-
-        .risk-list li i {
-            color: #ef4444; /* Rojo para riesgo */
-            margin-right: 12px;
-        }
-
-        /* 4. Layout 2 Columnas Bloques - Lámina 3 */
-        .blocks-2-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            width: 100%;
-            height: 100%;
-        }
-
-        .info-block {
-            background: rgba(30, 41, 59, 0.8);
-            border-radius: 16px;
-            padding: 35px;
-            border-left: 5px solid #6366f1; /* Indigo */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .info-block h3 {
-            font-family: 'Inter', sans-serif;
-            font-size: 24px;
-            color: #6366f1;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .check-list li {
-            margin-bottom: 12px;
-            padding-left: 25px;
-            position: relative;
-        }
-
-        .check-list li::before {
-            content: '✓';
-            color: #38bdf8;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        /* Layout Final */
-        .end-slide {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100%;
-        }
-        
-        .end-title {
-            font-size: 80px;
-            background: linear-gradient(135deg, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
-        }
-
-        /* Botón de navegación (Simulado) */
-        .nav-dots {
-            position: fixed;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            z-index: 100;
-        }
-        
-        .dot {
-            width: 12px;
-            height: 12px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
-            cursor: pointer;
-        }
-        .dot.active {
-            background: #38bdf8;
-            box-shadow: 0 0 10px #38bdf8;
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis de Gobierno Corporativo | Grupo Mercantil</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+mercantil: {
+blue: '#002F6C', // Azul oscuro corporativo
+light: '#0077C8', // Azul claro
+accent: '#FDB913', // Acento dorado/amarillo sutil
+gray: '#F3F4F6'
+}
+},
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+.glass-card {
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.section-header::after {
+content: '';
+display: block;
+width: 60px;
+height: 4px;
+background: #0077C8;
+margin-top: 0.5rem;
+}
+</style>
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
 
-    <!-- Navegación lateral decorativa -->
-    <div class="nav-dots">
-        <div class="dot active"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-    </div>
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-mercantil-blue text-white shadow-lg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center space-x-2">
+<!-- Icono Abstracto M -->
+<svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+</svg>
+<span class="font-bold text-xl tracking-tight">Grupo Mercantil</span>
+</div>
+<div class="hidden md:flex space-x-8 text-sm font-medium">
+<a href="#gobierno" class="hover:text-mercantil-light transition-colors">Gobierno Corporativo</a>
+<a href="#riesgo" class="hover:text-mercantil-light transition-colors">Perfil de Riesgo</a>
+<a href="#control" class="hover:text-mercantil-light transition-colors">Control Interno</a>
+<a href="#estrategia" class="hover:text-mercantil-light transition-colors">Estrategia</a>
+</div>
+</div>
+</div>
+</nav>
 
-    <!-- SLIDE 1: PORTADA -->
-    <div class="slide-container">
-        <div class="title-slide">
-            <div class="title-text">
-                <span class="subtitle">Análisis Ejecutivo</span>
-                <h1>Gobierno Corporativo</h1>
-                <p>Evaluación de Estructura, Riesgos (ERM) y Control Interno del Grupo Mercantil.</p>
-                <div style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px;">
-                    <p style="font-size: 14px; color: #94a3b8;">PREPARADO POR EXPERTOS EN GC & CONTROL</p>
-                </div>
-            </div>
-            <div class="title-image">
-                <img src="https://placehold.co/800x1200/1e293b/FFF?text=Edificio+Corporativo" alt="Edificio Corporativo">
-            </div>
-        </div>
-    </div>
+<!-- Hero Section -->
+<header class="relative bg-mercantil-blue text-white py-20 overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h1 class="text-4xl md:text-5xl font-bold mb-4">Informe de Gobierno, Riesgo y Cumplimiento</h1>
+<p class="text-xl text-blue-100 max-w-2xl mx-auto">Un análisis experto sobre la estructura de supervisión, el perfil de riesgo corporativo y el sistema de control interno del Grupo Mercantil.</p>
+<div class="mt-8">
+<span class="inline-block bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm font-semibold border border-white/20">
+Análisis Experto GRC
+</span>
+</div>
+</div>
+</header>
 
-    <!-- SLIDE 2: LÁMINA 1 (Estructura) -->
-    <div class="slide-container">
-        <div class="slide-content-wrapper">
-            <div class="slide-header">
-                <h2 class="slide-title">1. Órganos y Estructura</h2>
-            </div>
-            <div class="slide-body">
-                <div class="cards-grid">
-                    <!-- Tarjeta 1 -->
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
-                        <h3>Consejo de Administración</h3>
-                        <p>Análisis de composición y diversidad. Equilibrio crítico entre independientes, ejecutivos y dominicales para asegurar objetividad y calidad en la supervisión.</p>
-                    </div>
-                    <!-- Tarjeta 2 -->
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-gavel"></i></div>
-                        <h3>Comités Especializados</h3>
-                        <p>Roles de Auditoría, Riesgos y Nombramientos. Mandatos claros y presidencia independiente para fortalecer la rendición de cuentas y decisiones técnicas.</p>
-                    </div>
-                    <!-- Tarjeta 3 -->
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-scale-unbalanced"></i></div>
-                        <h3>Segregación de Roles</h3>
-                        <p>Separación Chairman vs. CEO y autonomía de funciones de control (Auditoría Interna/Cumplimiento) reportando funcionalmente al Consejo.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
 
-    <!-- SLIDE 3: LÁMINA 2 (Perfil de Riesgo) -->
-    <div class="slide-container">
-        <div class="split-layout">
-            <div class="split-text">
-                <h2 style="color: #38bdf8; font-size: 48px; margin-bottom: 20px;">2. Perfil de Riesgo (PRC)</h2>
-                <p><strong>Filosofía y Apetito:</strong> Definición del nivel de riesgo aceptable integrado en la estrategia financiera y de innovación.</p>
-                <br>
-                <p><strong>Gestión Integral (ERM):</strong></p>
-                <ul class="risk-list">
-                    <li><i class="fa-solid fa-chart-line"></i> Identificación y Mapas de Calor</li>
-                    <li><i class="fa-solid fa-bolt"></i> Evaluación: Impacto vs. Velocidad</li>
-                    <li><i class="fa-solid fa-shield-virus"></i> Riesgos Clave: Financieros, Ciberseguridad y ESG</li>
-                </ul>
-                <br>
-                <p style="font-size: 14px; color: #94a3b8; margin-top: auto;">El PRC se articula directamente con los controles internos para mitigar desviaciones estratégicas.</p>
-            </div>
-            <div class="split-image">
-                <img src="https://placehold.co/800x1200/0f172a/38bdf8?text=Dashboard+de+Riesgos" alt="Dashboard Riesgos">
-            </div>
-        </div>
-    </div>
+<!-- LÁMINA 1: GOBIERNO CORPORATIVO -->
+<section id="gobierno" class="scroll-mt-24">
+<div class="flex items-center mb-8">
+<div class="bg-mercantil-light text-white p-3 rounded-lg mr-4">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+</div>
+<div>
+<h2 class="text-3xl font-bold text-mercantil-blue section-header">Lámina 1: Gobierno Corporativo</h2>
+<p class="text-slate-500">Órganos y Estructura del Consejo de Administración</p>
+</div>
+</div>
 
-    <!-- SLIDE 4: LÁMINA 3 (Control Interno) -->
-    <div class="slide-container">
-        <div class="slide-content-wrapper">
-            <div class="slide-header">
-                <h2 class="slide-title">3. Sistema de Control Interno</h2>
-            </div>
-            <div class="slide-body">
-                <div class="blocks-2-col">
-                    <div class="info-block">
-                        <h3><i class="fa-solid fa-layer-group"></i> 3 Líneas de Defensa</h3>
-                        <ul class="check-list">
-                            <li><strong>Línea 1 (Operación):</strong> Dueños de procesos gestionan riesgos.</li>
-                            <li><strong>Línea 2 (Supervisión):</strong> Riesgos y Cumplimiento definen marcos.</li>
-                            <li><strong>Línea 3 (Aseguramiento):</strong> Auditoría Interna evalúa independencia.</li>
-                        </ul>
-                    </div>
-                    <div class="info-block" style="border-left-color: #38bdf8;">
-                        <h3 style="color: #38bdf8;"><i class="fa-solid fa-lock"></i> Controles y Cultura</h3>
-                        <ul class="check-list">
-                            <li><strong>Controles:</strong> Segregación de funciones y Ciberseguridad.</li>
-                            <li><strong>Whistleblowing:</strong> Canales de denuncia anónimos.</li>
-                            <li><strong>Cultura Ética:</strong> "Tone at the Top" y tolerancia cero.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Consejo de Administración -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+<h3 class="text-xl font-bold text-mercantil-blue mb-4 flex items-center">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+Estructura de la Junta Directiva
+</h3>
+<p class="text-slate-600 mb-4 leading-relaxed">
+La Junta de <strong>Mercantil Servicios Financieros Internacional</strong> presenta un modelo dual. Destaca la separación de roles entre el <strong>Chairman (Gustavo Vollmer)</strong>, enfocado en estrategia y control patrimonial, y el <strong>CEO (Ignacio Vollmer)</strong>, responsable de la ejecución. Esta separación es crucial para evitar conflictos de interés y mejorar la rendición de cuentas.
+</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<div class="bg-slate-50 p-4 rounded-lg border-l-4 border-mercantil-light">
+<h4 class="font-semibold text-mercantil-blue">Composición Mixta</h4>
+<p class="text-sm text-slate-600 mt-1">Equilibrio entre consejeros dominicales (familia fundadora) y expertos externos. Perfiles en finanzas, derecho y tecnología.</p>
+</div>
+<div class="bg-slate-50 p-4 rounded-lg border-l-4 border-green-500">
+<h4 class="font-semibold text-mercantil-blue">Independencia</h4>
+<p class="text-sm text-slate-600 mt-1">La inclusión de directores independientes mitiga el "pensamiento de grupo" y protege a los minoritarios.</p>
+</div>
+</div>
+</div>
 
-    <!-- SLIDE 5: LÁMINA 4 (Conclusiones) -->
-    <div class="slide-container">
-        <div class="split-layout">
-            <div class="split-image">
-                <img src="https://placehold.co/800x1200/1e293b/6366f1?text=Estrategia+Corporativa" alt="Estrategia">
-            </div>
-            <div class="split-text">
-                <h2 style="color: #6366f1; font-size: 42px; margin-bottom: 20px;">4. Impacto Estratégico</h2>
-                <p>El diseño robusto del Gobierno Corporativo no es burocracia, es un <strong>habilitador de negocios</strong>.</p>
-                <br>
-                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px;">
-                    <h4 style="color: #fff; margin-bottom: 10px;">Aplicación Práctica</h4>
-                    <p style="font-size: 16px;">La gobernanza asegura que decisiones críticas (ej. fusiones o transformación digital) se ejecuten con transparencia y alineadas al apetito de riesgo.</p>
-                </div>
-                <br>
-                <p><strong>Mejores Prácticas:</strong> Transparencia total, independencia real en comités y gestión proactiva de riesgos ESG.</p>
-            </div>
-        </div>
-    </div>
+<!-- Comités -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+<h3 class="text-xl font-bold text-mercantil-blue mb-4">Comités de Apoyo</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+<strong class="text-mercantil-blue block mb-1">Comité de Auditoría</strong>
+<p class="text-xs text-slate-500">Supervisa estados financieros y auditoría interna. Mayoría independiente.</p>
+</div>
+<div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+<strong class="text-mercantil-blue block mb-1">Comité de Riesgos</strong>
+<p class="text-xs text-slate-500">Monitorea el apetito de riesgo, crédito y mercado. Reuniones mensuales.</p>
+</div>
+<div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+<strong class="text-mercantil-blue block mb-1">Nombramientos y Retribuciones</strong>
+<p class="text-xs text-slate-500">Evalúa sucesión y compensación ejecutiva.</p>
+</div>
+<div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+<strong class="text-mercantil-blue block mb-1">Comité Ejecutivo</strong>
+<p class="text-xs text-slate-500">Decisiones tácticas entre juntas directivas.</p>
+</div>
+</div>
+</div>
+</div>
 
-    <!-- SLIDE 6: CIERRE -->
-    <div class="slide-container">
-        <div class="slide-content-wrapper">
-            <div class="end-slide">
-                <p style="text-transform: uppercase; letter-spacing: 4px; color: #cbd5e1; margin-bottom: 20px;">Grupo Mercantil</p>
-                <h2 class="end-title">Gracias</h2>
-                <div style="width: 100px; height: 4px; background: #38bdf8; margin: 30px 0;"></div>
-                <p>¿Preguntas o Comentarios?</p>
-                <div style="margin-top: 40px; display: flex; gap: 20px; font-size: 24px; color: #94a3b8;">
-                    <i class="fa-solid fa-globe"></i>
-                    <i class="fa-solid fa-envelope"></i>
-                    <i class="fa-brands fa-linkedin"></i>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- Líneas de Reporte -->
+<div class="bg-mercantil-blue text-white p-6 rounded-xl shadow-lg flex flex-col justify-center">
+<h3 class="text-xl font-bold mb-6 border-b border-white/20 pb-2">Líneas de Reporte y Supervisión</h3>
+<div class="space-y-6">
+<div class="flex items-start">
+<div class="bg-white/10 p-2 rounded mr-3">
+<svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+</div>
+<div>
+<h4 class="font-bold text-sm text-green-400 uppercase">Auditoría Interna</h4>
+<p class="text-xs opacity-90 mt-1">Reporte <strong>funcional</strong> al Comité de Auditoría (Junta) y administrativo al CEO. Garantiza independencia total.</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="bg-white/10 p-2 rounded mr-3">
+<svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+</div>
+<div>
+<h4 class="font-bold text-sm text-yellow-400 uppercase">Cumplimiento / Riesgos</h4>
+<p class="text-xs opacity-90 mt-1">Acceso directo a la Junta. Blindaje contra Legitimación de Capitales (LC/FT).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LÁMINA 2: PERFIL DE RIESGO -->
+<section id="riesgo" class="scroll-mt-24">
+<div class="flex items-center mb-8">
+<div class="bg-mercantil-light text-white p-3 rounded-lg mr-4">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+</div>
+<div>
+<h2 class="text-3xl font-bold text-mercantil-blue section-header">Lámina 2: Perfil de Riesgo (PRC)</h2>
+<p class="text-slate-500">Filosofía, Apetito de Riesgo y Metodología ERM</p>
+</div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+<!-- Apetito de Riesgo Banner -->
+<div class="bg-slate-50 border-b border-slate-200 p-6 flex flex-col md:flex-row justify-between items-center">
+<div>
+<h3 class="text-xl font-bold text-mercantil-blue">Filosofía: "Solidez y Prudencia"</h3>
+<p class="text-slate-600 mt-2">Apetito de riesgo <strong>Moderado-Conservador</strong>. Prioridad en la sostenibilidad y solvencia sobre la rentabilidad cortoplacista.</p>
+</div>
+<div class="mt-4 md:mt-0 flex space-x-2">
+<span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase">Solvencia Alta</span>
+<span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase">Liquidez Robusta</span>
+</div>
+</div>
+
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Riesgo Crédito -->
+<div class="bg-white border rounded-lg p-5 relative overflow-hidden group hover:border-mercantil-light transition-colors">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<svg class="w-16 h-16 text-mercantil-blue" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"></path><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"></path></svg>
+</div>
+<h4 class="font-bold text-mercantil-blue mb-2">Riesgo de Crédito</h4>
+<p class="text-sm text-slate-600">Gestión mediante scoring avanzado, garantías reales y monitoreo estricto de la mora.</p>
+</div>
+
+<!-- Riesgo Operacional -->
+<div class="bg-white border rounded-lg p-5 relative overflow-hidden group hover:border-mercantil-light transition-colors">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<svg class="w-16 h-16 text-mercantil-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"></path></svg>
+</div>
+<h4 class="font-bold text-mercantil-blue mb-2">Operacional y Tech</h4>
+<p class="text-sm text-slate-600">Crítico por transformación digital (MIA, Apps). Mitigación vía ciberseguridad y mapas de procesos.</p>
+</div>
+
+<!-- Riesgo Cumplimiento -->
+<div class="bg-white border rounded-lg p-5 relative overflow-hidden group hover:border-mercantil-light transition-colors">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<svg class="w-16 h-16 text-mercantil-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+</div>
+<h4 class="font-bold text-mercantil-blue mb-2">Riesgo LC/FT</h4>
+<p class="text-sm text-slate-600">Cero tolerancia. Controles de Due Diligence robustos y monitoreo transaccional constante.</p>
+</div>
+
+<!-- Riesgo Entorno -->
+<div class="bg-white border rounded-lg p-5 relative overflow-hidden group hover:border-mercantil-light transition-colors">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<svg class="w-16 h-16 text-mercantil-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path></svg>
+</div>
+<h4 class="font-bold text-mercantil-blue mb-2">Riesgo País</h4>
+<p class="text-sm text-slate-600">Gestión de hiperinflación y devaluación mediante cobertura cambiaria y diversificación geográfica.</p>
+</div>
+</div>
+
+<!-- Proceso ERM -->
+<div class="bg-slate-800 text-white p-6">
+<h4 class="text-lg font-bold mb-4">Metodología ERM (Gestión Integral)</h4>
+<div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-center md:text-left">
+<div class="flex-1 px-4 border-r border-slate-600 last:border-0">
+<span class="block text-2xl font-bold text-mercantil-light mb-1">01</span>
+<strong class="block">Identificación</strong>
+<span class="text-sm text-slate-400">Mapas de calor (Probabilidad vs Impacto)</span>
+</div>
+<div class="flex-1 px-4 border-r border-slate-600 last:border-0">
+<span class="block text-2xl font-bold text-mercantil-light mb-1">02</span>
+<strong class="block">Monitoreo</strong>
+<span class="text-sm text-slate-400">KRI (Indicadores Clave) en tiempo real</span>
+</div>
+<div class="flex-1 px-4 border-r border-slate-600 last:border-0">
+<span class="block text-2xl font-bold text-mercantil-light mb-1">03</span>
+<strong class="block">Reporte</strong>
+<span class="text-sm text-slate-400">Mensual a Comité de Riesgos y Junta Directiva</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LÁMINA 3: CONTROL INTERNO -->
+<section id="control" class="scroll-mt-24">
+<div class="flex items-center mb-8">
+<div class="bg-mercantil-light text-white p-3 rounded-lg mr-4">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+</div>
+<div>
+<h2 class="text-3xl font-bold text-mercantil-blue section-header">Lámina 3: Sistema de Control Interno</h2>
+<p class="text-slate-500">Modelo de las Tres Líneas de Defensa y Cultura Ética</p>
+</div>
+</div>
+
+<!-- 3 Líneas de Defensa -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0 rounded-xl overflow-hidden shadow-lg border border-slate-200 mb-8">
+<!-- Línea 1 -->
+<div class="bg-blue-50 p-6 border-b md:border-b-0 md:border-r border-slate-200">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-widest">1ª Línea</span>
+<h3 class="text-xl font-bold text-mercantil-blue mb-2">Unidades de Negocio</h3>
+<p class="text-sm text-slate-700 mb-4">Operaciones, Agencias, Tesorería.</p>
+<ul class="text-sm space-y-2 text-slate-600">
+<li class="flex items-start"><svg class="w-4 h-4 text-green-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Dueños del riesgo.</li>
+<li class="flex items-start"><svg class="w-4 h-4 text-green-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Ejecutan controles primarios (ej. KYC).</li>
+</ul>
+</div>
+<!-- Línea 2 -->
+<div class="bg-white p-6 border-b md:border-b-0 md:border-r border-slate-200">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-widest">2ª Línea</span>
+<h3 class="text-xl font-bold text-mercantil-blue mb-2">Supervisión y Control</h3>
+<p class="text-sm text-slate-700 mb-4">Riesgos, Cumplimiento, Control Financiero.</p>
+<ul class="text-sm space-y-2 text-slate-600">
+<li class="flex items-start"><svg class="w-4 h-4 text-orange-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Definen políticas y límites.</li>
+<li class="flex items-start"><svg class="w-4 h-4 text-orange-500 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Monitorean a la 1ª línea.</li>
+</ul>
+</div>
+<!-- Línea 3 -->
+<div class="bg-blue-900 text-white p-6">
+<span class="text-xs font-bold text-blue-200 uppercase tracking-widest">3ª Línea</span>
+<h3 class="text-xl font-bold text-white mb-2">Auditoría Interna</h3>
+<p class="text-sm text-blue-100 mb-4">Aseguramiento Independiente.</p>
+<ul class="text-sm space-y-2 text-blue-200">
+<li class="flex items-start"><svg class="w-4 h-4 text-white mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Reporta a la Junta Directiva.</li>
+<li class="flex items-start"><svg class="w-4 h-4 text-white mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Evalúa eficacia de líneas 1 y 2.</li>
+</ul>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Controles Específicos -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+<h3 class="font-bold text-mercantil-blue mb-4">Controles Clave Implementados</h3>
+<div class="space-y-4">
+<div class="flex">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-mercantil-blue mr-3">
+1
+</div>
+<div>
+<h4 class="font-semibold text-sm">Segregación de Funciones</h4>
+<p class="text-xs text-slate-500">Mitiga fraude interno. Quien inicia una operación no puede aprobarla.</p>
+</div>
+</div>
+<div class="flex">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-mercantil-blue mr-3">
+2
+</div>
+<div>
+<h4 class="font-semibold text-sm">Autenticación Biométrica</h4>
+<p class="text-xs text-slate-500">Mitiga suplantación. Uso en App Móvil y MIA.</p>
+</div>
+</div>
+<div class="flex">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-mercantil-blue mr-3">
+3
+</div>
+<div>
+<h4 class="font-semibold text-sm">Canal de Denuncias (Whistleblowing)</h4>
+<p class="text-xs text-slate-500">Detectivo. Mecanismo anónimo para reportar fallas éticas.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Cultura Ética -->
+<div class="bg-gradient-to-br from-white to-slate-50 p-6 rounded-xl shadow-sm border border-slate-200">
+<h3 class="font-bold text-mercantil-blue mb-4">Cultura Ética</h3>
+<p class="text-sm text-slate-600 mb-4">Sustentada en el <strong>Código de Ética y Conducta</strong>. Se refuerza con:</p>
+<ul class="space-y-2 text-sm">
+<li class="flex items-center text-slate-700 bg-white p-2 rounded shadow-sm border border-slate-100">
+<span class="w-2 h-2 bg-mercantil-light rounded-full mr-2"></span>
+Capacitación anual obligatoria en LC/FT.
+</li>
+<li class="flex items-center text-slate-700 bg-white p-2 rounded shadow-sm border border-slate-100">
+<span class="w-2 h-2 bg-mercantil-light rounded-full mr-2"></span>
+Política de "Tolerancia Cero" a la corrupción.
+</li>
+<li class="flex items-center text-slate-700 bg-white p-2 rounded shadow-sm border border-slate-100">
+<span class="w-2 h-2 bg-mercantil-light rounded-full mr-2"></span>
+Evaluaciones de clima ético.
+</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- LÁMINA 4: CONCLUSIONES -->
+<section id="estrategia" class="scroll-mt-24 mb-20">
+<div class="flex items-center mb-8">
+<div class="bg-mercantil-light text-white p-3 rounded-lg mr-4">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+</div>
+<div>
+<h2 class="text-3xl font-bold text-mercantil-blue section-header">Lámina 4: Conclusiones Estratégicas</h2>
+<p class="text-slate-500">Gobernanza como habilitador de la resiliencia</p>
+</div>
+</div>
+
+<div class="bg-mercantil-blue rounded-xl text-white overflow-hidden shadow-xl">
+<div class="grid grid-cols-1 lg:grid-cols-2">
+<div class="p-8 lg:p-12 flex flex-col justify-center">
+<h3 class="text-2xl font-bold mb-4">Caso de Éxito: Transformación Digital e IA ("MIA")</h3>
+<p class="text-blue-100 mb-6 leading-relaxed">
+La implementación del asistente virtual MIA no fue solo tecnológica, sino un triunfo de gobernanza. La <strong>Junta Directiva</strong> aprobó la inversión estratégica, el <strong>Comité de Riesgos</strong> evaluó los nuevos vectores de ciberseguridad, y <strong>Control Interno</strong> validó los algoritmos.
+</p>
+<div class="inline-flex items-center text-mercantil-accent font-semibold">
+<span>Resultado: Ejecución ética, segura y alineada al apetito de riesgo.</span>
+</div>
+</div>
+<div class="bg-mercantil-light p-8 lg:p-12 text-white">
+<h4 class="text-xl font-bold mb-6 border-b border-white/20 pb-2">Mejores Prácticas Replicables</h4>
+<ul class="space-y-6">
+<li class="flex">
+<svg class="w-6 h-6 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div>
+<strong class="block text-lg">Separación Chairman vs. CEO</strong>
+<span class="text-blue-100 text-sm">Fundamental en empresas familiares para profesionalizar la gestión y asegurar la supervisión objetiva.</span>
+</div>
+</li>
+<li class="flex">
+<svg class="w-6 h-6 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div>
+<strong class="block text-lg">Independencia de Auditoría y Cumplimiento</strong>
+<span class="text-blue-100 text-sm">El reporte directo a la Junta (bypass a la gerencia) es crítico para la integridad institucional.</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="mb-4">Análisis académico y profesional basado en estándares internacionales de Gobierno Corporativo (Basilea, COSO ERM).</p>
+<p class="text-sm opacity-50">&copy; 2023 Análisis Grupo Mercantil. Uso interno/educativo.</p>
+</div>
+</footer>
 
 </body>
 </html>
-```
